@@ -6,7 +6,7 @@ const https = require('https');
 const http = require('http');
 const url = require('url');
 
-const PLUGIN_VERSION = '1.0.5';
+const PLUGIN_VERSION = '1.0.10';
 
 function normalizeModelName(m) {
     if (!m || typeof m !== 'string') return 'gpt-6-luna';
@@ -455,6 +455,7 @@ function create(parent) {
     // so MeshCentral prepExports() sends it straight to the browser without extra file loads!
     obj.onWebUIStartupEnd = function () {
         if (window.ReanimatorTT) return;
+        var uiVersion = '1.0.10';
 
         // 1. Inject Styles
         var style = document.createElement('style');
@@ -517,6 +518,10 @@ function create(parent) {
             .rtt-badge {
                 background: #e11d48; color: #ffffff; font-size: 11px; font-weight: 600;
                 padding: 2px 8px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+            }
+            .rtt-version-badge {
+                background: #334155; color: #cbd5e1; font-size: 11px; font-weight: 600;
+                padding: 2px 7px; border-radius: 10px; border: 1px solid #475569; letter-spacing: 0.3px;
             }
             .rtt-header-title p { margin: 3px 0 0 0; font-size: 12px; color: #9ca3af; }
             .rtt-header-actions { display: flex; align-items: center; gap: 8px; }
@@ -1050,7 +1055,7 @@ function create(parent) {
                     <div class="rtt-header-left">
                       <span class="rtt-logo-icon">🚑</span>
                       <div class="rtt-header-title">
-                        <h3>Реаниматор ТТ <span class="rtt-badge">ИИ-агент</span></h3>
+                        <h3>Реаниматор ТТ <span class="rtt-badge">ИИ-агент</span> <span class="rtt-version-badge" id="rtt-ui-version">v${uiVersion}</span></h3>
                         <p id="rtt-device-info">Загрузка данных компьютера...</p>
                       </div>
                     </div>
