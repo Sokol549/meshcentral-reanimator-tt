@@ -782,10 +782,23 @@ function create(parent) {
         function sendServerAction(pluginaction, data) {
             return new Promise(function (resolve, reject) {
                 var reqId = generateId();
+                var timeoutSec = 30;
+                if (pluginaction === 'chatTurn') {
+                    var aiSec = 60;
+                    if (pluginSettings && pluginSettings.timeoutSeconds) {
+                        aiSec = pluginSettings.timeoutSeconds;
+                    } else {
+                        var _aiField = document.getElementById('rtt-cfg-timeout');
+                        if (_aiField && parseInt(_aiField.value, 10) >= 10) {
+                            aiSec = parseInt(_aiField.value, 10);
+                        }
+                    }
+                    timeoutSec = aiSec + 15;
+                }
                 var timer = setTimeout(function () {
                     pendingRequests.delete(reqId);
-                    reject(new Error('Таймаут ответа сервера MeshCentral (30 сек)'));
-                }, 30000);
+                    reject(new Error('Таймаут ответа сервера MeshCentral (' + timeoutSec + ' сек)'));
+                }, timeoutSec * 1000);
 
                 pendingRequests.set(reqId, { resolve: resolve, reject: reject, timer: timer });
 
